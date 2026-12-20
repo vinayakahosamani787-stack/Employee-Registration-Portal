@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a class="brand" href="index.html">Employee Portal</a>
+
+        <div class="nav-links">
+            <a href="index.html">Register</a>
+            <a href="employee-list.html">Employees</a>
+            <a class="active" href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="dashboard-hero">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome! Here is a quick overview of your employee records.</p>
+            </div>
+
+            <span class="hero-tag">Company Overview</span>
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="dashboard-stats">
+
+            <article class="dashboard-stat">
+                <div class="stat-top">
+                    <span class="stat-label">Total Employees</span>
+                    <span class="stat-icon">♙</span>
+                </div>
+
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label">Registered employee records</div>
+            </article>
+
+            <article class="dashboard-stat">
+                <div class="stat-top">
+                    <span class="stat-label">Departments</span>
+                    <span class="stat-icon">▦</span>
+                </div>
+
+                <div class="stat-number" id="departmentCount">0</div>
+                <div class="stat-label">Departments represented</div>
+            </article>
+
+            <article class="dashboard-stat">
+                <div class="stat-top">
+                    <span class="stat-label">Freshers</span>
+                    <span class="stat-icon">✦</span>
+                </div>
+
+                <div class="stat-number" id="fresherCount">0</div>
+                <div class="stat-label">Employees marked as fresher</div>
+            </article>
+
+        </section>
+
+        <!-- Dashboard Panels -->
+        <div class="dashboard-panels">
+
+            <section class="dashboard-panel">
+
+                <h2>Department Overview</h2>
+                <p class="panel-subtitle">
+                    Employee distribution across departments
+                </p>
+
+                <div id="departmentStats"></div>
+
+                <div class="dashboard-total">
+                    <strong id="departmentTotal">0</strong>
+                    <span>Employees included in department statistics</span>
+                </div>
+
+            </section>
+
+            <section class="dashboard-panel">
+
+                <h2>Recently Added</h2>
+                <p class="panel-subtitle">
+                    Latest employee records
+                </p>
+
+                <div id="recentEmployees"></div>
+
+            </section>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <section class="dashboard-section-heading">
+            <div>
+                <h2>Quick Actions</h2>
+                <p>Go directly to the most-used portal pages.</p>
+            </div>
+        </section>
+
+        <div class="dashboard-actions">
+
+            <a class="button-link" href="index.html">
+                + Register Employee
+            </a>
+
+            <a class="button-link" href="employee-list.html">
+                View All Employees
+            </a>
+
+        </div>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav class="navbar"><a class="brand" href="index.html">Employee Portal</a>
+    <div class="nav-links"><a href="index.html">Register</a><a href="employee-list.html">Employees</a><a
+        href="dashboard.html">Dashboard</a></div>
+  </nav>
+  <main class="container">
+    <header class="page-heading">
+      <h1>Employee Profile</h1>
+      <p>Employee registration information</p>
+    </header>
+    <section class="card" id="profileCard">
+      <h2 id="profileName">Employee Details</h2>
+      <h3 class="section-title">Personal Details</h3>
+      <div class="details-grid" id="personalDetails"></div>
+      <h3 class="section-title">Department Details</h3>
+      <div class="details-grid" id="departmentDetails"></div>
+      <h3 class="section-title">Qualification Details</h3>
+      <div class="details-grid" id="qualificationDetails"></div>
+      <h3 class="section-title">Experience Details</h3>
+      <div class="details-grid" id="experienceDetails"></div>
+      <h3 class="section-title">Emergency Contact</h3>
+      <div class="details-grid" id="emergencyDetails"></div>
+    </section>
+    <p id="missingMessage" class="empty" hidden>No employee details found. Please register an employee first.</p>
+    <div class="form-actions no-print"><a class="button-link" href="employee-list.html">Back to Employee List</a><button
+        id="printBtn">Print Details</button></div>
+  </main>
+  <script src="employee-details.js"></script>
+</body>
+
+</html>

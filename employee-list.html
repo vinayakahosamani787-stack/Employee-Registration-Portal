@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav class="navbar"><a class="brand" href="index.html">Employee Portal</a>
+    <div class="nav-links"><a href="index.html">Register</a><a class="active" href="employee-list.html">Employees</a><a
+        href="dashboard.html">Dashboard</a></div>
+  </nav>
+  <main class="container">
+    <header class="page-heading">
+      <h1>Registered Employees</h1>
+      <p>Search, sort, view, edit, delete and back up employee records.</p>
+    </header>
+    <div class="toolbar no-print">
+      <input id="searchInput" type="search" placeholder="Search by name or Employee ID">
+      <select id="departmentFilter">
+        <option value="">All Departments</option>
+        <option>Computer Science</option>
+        <option>Human Resources</option>
+        <option>Finance</option>
+        <option>Marketing</option>
+        <option>Sales</option>
+        <option>IT Support</option>
+        <option>Operations</option>
+      </select>
+      <select id="sortSelect">
+        <option value="name">Sort by name</option>
+        <option value="id">Sort by Employee ID</option>
+        <option value="department">Sort by department</option>
+      </select>
+    </div>
+    <div class="toolbar no-print">
+      <button id="csvBtn">Export CSV</button>
+      <button id="backupBtn" class="secondary">Download Backup</button>
+      <label class="button-link" for="restoreInput">Restore Backup</label><input id="restoreInput" type="file"
+        accept="application/json,.json" hidden>
+      <a class="button-link" href="index.html">Back to Registration</a>
+    </div>
+    <div class="employee-list-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Experience</th>
+            <th class="no-print">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="employeeTableBody"></tbody>
+      </table>
+      <p id="noEmployees" class="empty" hidden>No employee records found.</p>
+    </div>
+    <p class="count">Total Employees: <span id="employeeCount">0</span></p>
+    <p id="notice" class="notice" role="status"></p>
+  </main>
+  <script src="employee-list.js"></script>
+</body>
+
+</html>

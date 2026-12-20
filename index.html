@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a class="brand" href="index.html">Employee Portal</a>
+
+        <div class="nav-links">
+            <a class="active" href="index.html">Register</a>
+            <a href="employee-list.html">Employees</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Page Heading -->
+        <header class="page-heading">
+            <h1>Company Employee Registration</h1>
+            <p>Enter employee information using the five-step form.</p>
+        </header>
+
+        <section class="card">
+
+            <!-- Progress Bar -->
+            <div class="progress-heading">
+                <strong id="stepText">Step 1 of 5</strong>
+                <span id="progressPercent">20%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressFill"></div>
+            </div>
+
+            <form id="employeeForm" novalidate>
+
+                <!-- STEP 1: PERSONAL DETAILS -->
+                <section class="form-step active">
+
+                    <h2>1. Personal Details</h2>
+
+                    <div class="form-grid">
+
+                        <label>
+                            Employee Name
+                            <input name="employeeName" required>
+                        </label>
+
+                        <label>
+                            Date of Birth
+                            <input type="date" name="dob" required>
+                        </label>
+
+                        <label>
+                            Gender
+                            <select name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </label>
+
+                        <!-- Corrected Email Field -->
+                        <label>
+                            Email
+                            <input type="email" name="email" required
+                                pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                                title="Enter a valid email address, e.g. name@gmail.com">
+                        </label>
+
+                        <label>
+                            Phone Number
+                            <input type="tel" name="phone" required pattern="[0-9]{10}" maxlength="10">
+                        </label>
+
+                        <label class="full">
+                            Address
+                            <textarea name="address" rows="3" required></textarea>
+                        </label>
+
+                    </div>
+                </section>
+
+                <!-- STEP 2: DEPARTMENT DETAILS -->
+                <section class="form-step">
+
+                    <h2>2. Department Details</h2>
+
+                    <div class="form-grid">
+
+                        <label>
+                            Employee ID
+                            <input type="text" name="employeeId" required pattern="[A-Za-z0-9-]+"
+                                title="Use only letters, numbers and hyphens.">
+                        </label>
+                        <label>
+                            Department
+                            <select name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Human Resources">Human Resources</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Sales">Sales</option>
+                                <option value="IT Support">IT Support</option>
+                                <option value="Operations">Operations</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Designation
+                            <input name="designation" required>
+                        </label>
+
+                        <label>
+                            Joining Date
+                            <input type="date" name="joiningDate" required>
+                        </label>
+
+                    </div>
+                </section>
+
+                <!-- STEP 3: QUALIFICATION DETAILS -->
+                <section class="form-step">
+
+                    <h2>3. Qualification Details</h2>
+
+                    <div class="form-grid">
+
+                        <label>
+                            Qualification
+                            <select name="qualification" required>
+                                <option value="">Select Qualification</option>
+                                <option value="SSLC">SSLC</option>
+                                <option value="PUC">PUC</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="B.A.">B.A.</option>
+                                <option value="B.Com.">B.Com.</option>
+                                <option value="B.Sc.">B.Sc.</option>
+                                <option value="B.E.">B.E.</option>
+                                <option value="B.Tech.">B.Tech.</option>
+                                <option value="M.A.">M.A.</option>
+                                <option value="M.Com.">M.Com.</option>
+                                <option value="M.Sc.">M.Sc.</option>
+                                <option value="M.E.">M.E.</option>
+                                <option value="M.Tech.">M.Tech.</option>
+                                <option value="MBA">MBA</option>
+                                <option value="MCA">MCA</option>
+                                <option value="Ph.D.">Ph.D.</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Specialization
+                            <input name="specialization" required>
+                        </label>
+
+                        <label>
+                            University
+                            <input name="university" required>
+                        </label>
+
+                        <label>
+                            Passing Year
+                            <input type="number" name="passingYear" min="1950" max="2100" required>
+                        </label>
+
+                    </div>
+                </section>
+
+                <!-- STEP 4: EXPERIENCE DETAILS -->
+                <section class="form-step">
+
+                    <h2>4. Experience Details</h2>
+
+                    <div class="form-grid">
+
+                        <label>
+                            Experience
+                            <select name="experience" required>
+                                <option value="">Select Experience</option>
+                                <option value="Fresher">Fresher</option>
+                                <option value="Less than 1 year">Less than 1 year</option>
+                                <option value="1-3 years">1-3 years</option>
+                                <option value="3-5 years">3-5 years</option>
+                                <option value="More than 5 years">More than 5 years</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Previous Company
+                            <input name="previousCompany">
+                        </label>
+
+                        <label>
+                            Previous Designation
+                            <input name="previousDesignation">
+                        </label>
+
+                        <label>
+                            Duration
+                            <input name="duration" placeholder="e.g. 2 years">
+                        </label>
+
+                        <label class="full">
+                            Skills
+                            <textarea name="skills" rows="3" placeholder="HTML, CSS, JavaScript..."></textarea>
+                        </label>
+
+                    </div>
+                </section>
+
+                <!-- STEP 5: EMERGENCY CONTACT DETAILS -->
+                <section class="form-step">
+
+                    <h2>5. Emergency Contact Details</h2>
+
+                    <div class="form-grid">
+
+                        <label>
+                            Contact Name
+                            <input name="contactName" required>
+                        </label>
+
+                        <label>
+                            Relationship
+                            <select name="relationship" required>
+                                <option value="">Select Relationship</option>
+                                <option value="Father">Father</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Brother">Brother</option>
+                                <option value="Sister">Sister</option>
+                                <option value="Spouse">Spouse</option>
+                                <option value="Guardian">Guardian</option>
+                                <option value="Friend">Friend</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Emergency Phone
+                            <input type="tel" name="emergencyPhone" required pattern="[0-9]{10}" maxlength="10">
+                        </label>
+
+                        <label>
+                            Emergency Address
+                            <input name="emergencyAddress" required>
+                        </label>
+
+                    </div>
+                </section>
+
+                <!-- FORM BUTTONS -->
+                <div class="form-actions">
+
+                    <button type="button" class="secondary" id="prevBtn">
+                        Previous
+                    </button>
+
+                    <button type="button" id="resetBtn" class="light">
+                        Reset Form
+                    </button>
+
+                    <button type="button" id="nextBtn">
+                        Next
+                    </button>
+
+                    <button type="submit" id="submitBtn" class="success" hidden>
+                        Submit Registration
+                    </button>
+
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Notification -->
+        <p id="notice" class="notice" role="status"></p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
