@@ -30,6 +30,21 @@ let employees = JSON.parse(
 
 
 // ==========================================
+// SET PASSING YEAR LIMITS
+// ==========================================
+
+const passingYearInput = form.elements.namedItem("passingYear");
+
+const currentYear = new Date().getFullYear();
+
+if (passingYearInput) {
+  passingYearInput.min = "1950";
+  passingYearInput.max = String(currentYear);
+  passingYearInput.step = "1";
+}
+
+
+// ==========================================
 // SHOW NOTIFICATION
 // ==========================================
 
@@ -99,7 +114,10 @@ function validateCurrentStep() {
     // Clear previous custom error
     field.setCustomValidity("");
 
-    // Email validation
+    // ==================================
+    // EMAIL VALIDATION
+    // ==================================
+
     if (field.name === "email") {
 
       const email = field.value.trim();
@@ -127,21 +145,68 @@ function validateCurrentStep() {
       }
 
     }
+
+
+    // ==================================
+    // EMPLOYEE ID VALIDATION
+    // ==================================
+
     if (field.name === "employeeId") {
 
-      const employeeIdPattern = /^[A-Za-z0-9-]+$/;
+      const employeeId = field.value.trim();
 
-      if (!employeeIdPattern.test(field.value.trim())) {
+      const employeeIdPattern =
+        /^[A-Za-z0-9-]+$/;
+
+      if (
+        employeeId !== "" &&
+        !employeeIdPattern.test(employeeId)
+      ) {
+
         field.setCustomValidity(
           "Employee ID can contain only letters, numbers and hyphens."
         );
+
       }
+
     }
 
-    // Check field validity
+
+    // ==================================
+    // PASSING YEAR VALIDATION
+    // ==================================
+
+    if (
+      field.name === "passingYear" &&
+      field.value.trim() !== ""
+    ) {
+
+      const year = Number(field.value);
+
+      if (
+        !Number.isInteger(year) ||
+        year < 1950 ||
+        year > new Date().getFullYear()
+      ) {
+
+        field.setCustomValidity(
+          `Passing year must be between 1950 and ${new Date().getFullYear()}.`
+        );
+
+      }
+
+    }
+
+
+    // ==================================
+    // CHECK FIELD VALIDITY
+    // ==================================
+
     if (!field.checkValidity()) {
 
-      if (field.name !== "email") {
+      if (field.name !== "email" &&
+        field.name !== "employeeId" &&
+        field.name !== "passingYear") {
 
         if (field.validity.valueMissing) {
 
@@ -150,6 +215,7 @@ function validateCurrentStep() {
           );
 
         }
+
         else if (field.validity.typeMismatch) {
 
           field.setCustomValidity(
@@ -157,6 +223,7 @@ function validateCurrentStep() {
           );
 
         }
+
         else if (field.validity.patternMismatch) {
 
           field.setCustomValidity(
@@ -164,16 +231,26 @@ function validateCurrentStep() {
           );
 
         }
+
         else if (
           field.validity.rangeUnderflow ||
           field.validity.rangeOverflow
         ) {
 
           field.setCustomValidity(
-            "Please enter a valid year."
+            "Please enter a valid value within the allowed range."
           );
 
         }
+
+        else if (field.validity.stepMismatch) {
+
+          field.setCustomValidity(
+            "Please enter a whole number."
+          );
+
+        }
+
         else {
 
           field.setCustomValidity(
@@ -339,22 +416,38 @@ form.addEventListener("submit", event => {
 
   }
 
-  // Collect form data
+
+  // ======================================
+  // COLLECT FORM DATA
+  // ======================================
+
   const data = Object.fromEntries(
     new FormData(form).entries()
   );
 
-  // Normalize email and trim surrounding spaces
+  // Normalize email and trim spaces
   data.email = data.email.trim().toLowerCase();
+
+  data.employeeId = data.employeeId.trim();
+
+
+  // ======================================
+  // GET LATEST EMPLOYEE RECORDS
+  // ======================================
 
   employees = getEmployees();
 
-  // Check editing status
+
+  // ======================================
+  // CHECK EDITING STATUS
+  // ======================================
+
   const editing = editIndex !== null;
 
   const currentIndex = editing
     ? Number(editIndex)
     : -1;
+
 
   // ======================================
   // CHECK DUPLICATE EMPLOYEE ID
@@ -364,11 +457,12 @@ form.addEventListener("submit", event => {
 
     return (
       String(item.employeeId).trim().toLowerCase() ===
-      data.employeeId.trim().toLowerCase() &&
+      data.employeeId.toLowerCase() &&
       i !== currentIndex
     );
 
   });
+
 
   // ======================================
   // CHECK DUPLICATE EMAIL
