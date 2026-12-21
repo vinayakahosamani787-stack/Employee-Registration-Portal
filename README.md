@@ -26,6 +26,43 @@ A responsive web-based Employee Registration Portal developed using HTML, CSS, a
 - Browser localStorage – Data storage
 - Git and GitHub – Version control
 
+## 📸 Screenshots
+
+### 1. Employee Registration
+
+The registration process contains five steps.
+
+#### Step 1 – Personal Details
+![Personal Details](screenshots/registration/step-1-personal-details.png)
+
+#### Step 2 – Department Details
+![Department Details](screenshots/registration/step-2-department-details.png)
+
+#### Step 3 – Qualification Details
+![Qualification Details](screenshots/registration/step-3-qualification-details.png)
+
+#### Step 4 – Experience Details
+![Experience Details](screenshots/registration/step-4-experience-details.png)
+
+#### Step 5 – Emergency Contact
+![Emergency Contact](screenshots/registration/step-5-emergency-contact.png)
+
+### 2. Employee List
+
+![Employee List](screenshots/employee-list/employee-list.png)
+
+### 3. Dashboard
+
+![Dashboard](screenshots/dashboard/dashboard.png)
+
+### 4. Employee Details
+
+#### Part 1
+![Employee Details Part 1](screenshots/employee-details/employee-details-part1.png)
+
+#### Part 2
+![Employee Details Part 2](screenshots/employee-details/employee-details-part2.png)
+
 ## 📂 Project Structure
 
 ```text
@@ -43,6 +80,24 @@ Employee-Registration-Portal/
 │
 ├── employee-details.html
 ├── employee-details.js
+│
+├── screenshots/
+│   ├── registration/
+│   │   ├── step-1-personal-details.png
+│   │   ├── step-2-department-details.png
+│   │   ├── step-3-qualification-details.png
+│   │   ├── step-4-experience-details.png
+│   │   └── step-5-emergency-contact.png
+│   │
+│   ├── employee-list/
+│   │   └── employee-list.png
+│   │
+│   ├── dashboard/
+│   │   └── dashboard.png
+│   │
+│   └── employee-details/
+│       ├── employee-details-part1.png
+│       └── employee-details-part2.png
 │
 └── README.md
 ```
