@@ -35,11 +35,11 @@ let employees = JSON.parse(
 
 const passingYearInput = form.elements.namedItem("passingYear");
 
-const currentYear = new Date().getFullYear();
+const maxPassingYear = 2030;
 
 if (passingYearInput) {
   passingYearInput.min = "1950";
-  passingYearInput.max = String(currentYear);
+  passingYearInput.max = String(maxPassingYear);
   passingYearInput.step = "1";
 }
 
@@ -182,17 +182,8 @@ function validateCurrentStep() {
     ) {
 
       const year = Number(field.value);
-
-      if (
-        !Number.isInteger(year) ||
-        year < 1950 ||
-        year > new Date().getFullYear()
-      ) {
-
-        field.setCustomValidity(
-          `Passing year must be between 1950 and ${new Date().getFullYear()}.`
-        );
-
+      if (!Number.isInteger(year) || year < 1950 || year > 2030) {
+        field.setCustomValidity("Passing year must be between 1950 and 2030.");
       }
 
     }
